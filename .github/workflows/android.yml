@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout Code
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
@@ -22,19 +22,13 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
-
-      - name: Build with Gradle
+      - name: Build Android Debug APK
         run: |
-          gradle init --type basic --dsl groovy || true
-          gradle wrapper --gradle-version 8.4
-          chmod +x ./gradlew
-          ./gradlew assembleDebug --stacktrace
+          gradle wrapper
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: MusicApp-Debug-APK
           path: app/build/outputs/apk/debug/*.apk
